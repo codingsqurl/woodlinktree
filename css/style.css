@@ -1,0 +1,338 @@
+/* woodlinktree — the standalone Woodchuckers link-in-bio page.
+   Design distilled from the main site (woodchuckers Next.js port): same pine
+   palette, same self-hosted faces, same Liquid-Glass panel recipe as the site
+   heroes, same link buttons as /links. One page, no framework, no build. */
+
+/* ───── self-hosted faces (latin subsets, same as the main site) ─────
+   Archivo ships as a variable file: one woff2 covers 400/600/700. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../fonts/archivo-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Big Shoulders";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/big-shoulders-800-latin.woff2") format("woff2");
+}
+
+:root {
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Big Shoulders", "Archivo", system-ui, sans-serif;
+
+  /* palette — deep pine + safety-orange signal, verbatim from the main site */
+  --green-900: #06160d;
+  --green-800: #0b2a1a;
+  --green-700: #14492c;
+  --accent: #f2601c;
+  --accent-dark: #d44e10;
+  --ink: #0e1411;
+  --on-dark: #eef2ec;
+  --on-dark-soft: #c8d2c8;
+  --on-dark-mute: #bec7be;
+  --on-dark-line: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--green-900);
+  color: var(--on-dark);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── the same fixed misty-pine backdrop as every page of the main site;
+   body green-900 is the fallback while it loads ── */
+.site-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("../img/background.jpg") center / cover no-repeat;
+  background-image: -webkit-image-set(
+    url("../img/background.avif") type("image/avif"),
+    url("../img/background.webp") type("image/webp"),
+    url("../img/background.jpg") type("image/jpeg")
+  );
+  background-image: image-set(
+    url("../img/background.avif") type("image/avif"),
+    url("../img/background.webp") type("image/webp"),
+    url("../img/background.jpg") type("image/jpeg")
+  );
+  transform: scale(1.06);
+}
+.site-backdrop-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  /* the misty image is pale up top — darken enough to hold white text + glass */
+  background: linear-gradient(
+    180deg,
+    rgba(6, 16, 10, 0.5) 0%,
+    rgba(6, 16, 10, 0.66) 100%
+  );
+}
+
+/* ───── the glass card — the main site's hero-panel material, one column ───── */
+main {
+  flex: 1 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 5vw, 3rem) 1.25rem;
+}
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 27rem;
+  text-align: center;
+  padding: clamp(1.6rem, 5vw, 2.2rem) clamp(1.35rem, 4.5vw, 1.9rem);
+  border-radius: 22px;
+  /* Apple "Liquid Glass": translucent + heavy blur + vibrancy, leaning dark
+     so white text stays sun-readable */
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(6, 16, 10, 0.3) 58%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 16px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+}
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+/* specular edge — the light-directional bright ring that reads as a bevel */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.06) 32%,
+    rgba(255, 255, 255, 0) 62%,
+    rgba(255, 255, 255, 0.22)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .card {
+    background: rgba(6, 16, 10, 0.88);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .site-backdrop,
+  .site-backdrop-scrim {
+    display: none;
+  }
+}
+
+/* ───── header block: eyebrow + rising signage title ───── */
+.eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  animation: riseIn 0.45s 0.03s both;
+}
+.hero-title {
+  margin: 0 0 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: clamp(2.4rem, 11vw, 3.4rem);
+  line-height: 0.94;
+  color: #fff;
+  text-wrap: balance;
+  font-kerning: normal;
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.55),
+    0 2px 16px rgba(0, 0, 0, 0.32);
+}
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+  /* pad the top so tall capitals aren't shaved by the clip at line-height < 1.
+     The clip masks the rise-in animation, which enters from below the box. */
+  padding-top: 0.1em;
+  padding-bottom: 0.04em;
+}
+.hero-title .line > span {
+  display: block;
+  transform: translateY(106%);
+  animation: lineRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-title .line:nth-child(1) > span {
+  animation-delay: 0.04s;
+}
+.hero-title .line:nth-child(2) > span {
+  animation-delay: 0.12s;
+}
+.hero-title .line:nth-child(3) > span {
+  animation-delay: 0.2s;
+}
+.hero-title .line.accent > span {
+  color: var(--accent);
+}
+@keyframes lineRise {
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ───── the link buttons — same as the main site's /links, slightly glassed
+   because they sit on the panel instead of a solid band ───── */
+.link-list {
+  display: grid;
+  gap: 0.8rem;
+  animation: riseIn 0.45s 0.3s both;
+}
+.link-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  background: rgba(11, 42, 26, 0.72);
+  border: 1px solid var(--on-dark-line);
+  color: #fff;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    background 0.15s,
+    border-color 0.15s;
+}
+.link-btn:hover {
+  background: var(--green-700);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.link-btn:active {
+  transform: translateY(1px);
+}
+.link-label {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.link-sub {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-top: 0.15rem;
+}
+.link-btn:hover .link-sub {
+  color: var(--on-dark);
+}
+
+/* ───── QR + share line ───── */
+.link-qr {
+  margin-top: 2rem;
+  animation: riseIn 0.45s 0.38s both;
+}
+.link-qr img {
+  width: 140px;
+  height: 140px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 12px;
+}
+.link-qr .link-sub {
+  color: var(--on-dark-soft);
+  margin-top: 0.5rem;
+}
+
+/* ───── footer: brand line + language toggle, glass slab like the site ───── */
+.foot {
+  padding: 1.4rem 1.25rem;
+  text-align: center;
+  color: var(--on-dark-mute);
+  font-size: 0.9rem;
+  background: rgba(6, 16, 10, 0.66);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .foot {
+    background: var(--green-900);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.foot a {
+  color: var(--on-dark-mute);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.foot a:hover {
+  color: var(--on-dark);
+}
+.foot-sep {
+  margin: 0 0.45rem;
+}
+
+/* ───── motion off when asked ───── */
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow,
+  .link-list,
+  .link-qr,
+  .hero-title .line > span {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+  .link-btn:hover,
+  .link-btn:active {
+    transform: none;
+  }
+}
