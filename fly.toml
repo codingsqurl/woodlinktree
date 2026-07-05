@@ -1,7 +1,7 @@
 # fly.toml — Fly.io config for the Woodchuckers link-in-bio page.
 # Static content in one binary: a single tiny machine that stops when idle.
 app = "woodchuckers-links"
-primary_region = "den"
+primary_region = "dfw"
 
 [build]
 
