@@ -1,0 +1,7 @@
+# Keep the Fly build context small: the Dockerfile builds the release binary
+# from source inside the image, so none of these belong in the upload.
+target
+.git
+.gitignore
+.dockerignore
+README.md
