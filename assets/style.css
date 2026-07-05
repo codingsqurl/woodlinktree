@@ -1,0 +1,178 @@
+/* woodlinktree — brand look ported from the main site (globals.css):
+   pine glass over the fixed misty backdrop, safety-orange accents,
+   Archivo body + Big Shoulders display. Form-free page, so no white fields. */
+
+@font-face {
+  font-family: 'Big Shoulders';
+  src: url('/assets/fonts/big-shoulders-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('/assets/fonts/archivo-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --green-900: #06160d;
+  --green-800: #0b2a1a;
+  --green-700: #14492c;
+  --accent: #f2601c;
+  --accent-dark: #d44e10;
+  --ink: #0e1411;
+  --on-dark: #eef2ec;
+  --on-dark-soft: #c8d2c8;
+  --on-dark-mute: #bec7be;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100svh;
+  background-color: var(--green-900);
+  background-image: url('/assets/img/background.jpg');
+  background-image: image-set(
+    url('/assets/img/background.avif') type('image/avif'),
+    url('/assets/img/background.webp') type('image/webp'),
+    url('/assets/img/background.jpg') type('image/jpeg')
+  );
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--on-dark);
+  font: 400 1.05rem/1.6 'Archivo', system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 30rem;
+  padding: 4.5rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.panel {
+  background: rgba(11, 42, 26, 0.55);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.mark { display: block; margin: 0 auto 0.9rem; }
+
+.tagline {
+  margin: 0 0 0.6rem;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 1.6rem;
+  font-family: 'Big Shoulders', 'Archivo', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 9vw, 2.9rem);
+  line-height: 1.04;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+h1 span { display: block; }
+
+.links { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  background: rgba(20, 73, 44, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  color: var(--on-dark);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { background: rgba(20, 73, 44, 0.85); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.btn-label { display: block; font-weight: 700; font-size: 1.05rem; }
+.btn-sub { display: block; margin-top: 0.15rem; color: var(--accent); font-weight: 600; font-size: 0.85rem; }
+
+.toast {
+  min-height: 1.4rem;
+  margin: 0.9rem 0 0;
+  color: var(--on-dark-soft);
+  font-size: 0.9rem;
+}
+
+.lang-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  padding: 0.45rem 0.9rem;
+  background: rgba(11, 42, 26, 0.6);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: var(--on-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.lang-toggle:hover { border-color: rgba(255, 255, 255, 0.3); }
+.lang-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.foot {
+  color: var(--on-dark-mute);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.qr {
+  margin: 1.4rem 0 0;
+}
+
+.qr img {
+  display: block;
+  margin: 0 auto;
+  width: 200px;
+  max-width: 60%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.qr figcaption {
+  margin-top: 0.6rem;
+  color: var(--on-dark-soft);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Match the site's fallback discipline: solid pine when the user asks for
+   less transparency, and no lift animation under reduced motion. */
+@media (prefers-reduced-transparency: reduce) {
+  .panel, .lang-toggle, .btn { background: var(--green-800); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn:hover { transform: none; }
+}

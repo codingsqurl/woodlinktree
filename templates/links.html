@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ meta_title }}</title>
+  <meta name="description" content="{{ tagline }}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/big-shoulders-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="lang-toggle" href="{{ toggle_href }}" lang="{{ 'es' if lang == 'en' else 'en' }}">{{ toggle_label }}</a>
+  <main class="wrap">
+    <section class="panel">
+      <img class="mark" src="/assets/favicon.svg" alt="" width="72" height="72">
+      <p class="tagline">{{ tagline }}</p>
+      <h1>{% for line in hero %}<span>{{ line }}</span>{% endfor %}</h1>
+      <nav class="links" aria-label="Woodchuckers links">
+        {% for l in links %}
+        {% if l.href %}
+        <a class="btn" href="{{ l.href }}"{% if l.external %} target="_blank" rel="noopener"{% endif %}>
+          <span class="btn-label">{{ l.label }}</span>
+          {% if l.sub %}<span class="btn-sub">{{ l.sub }}</span>{% endif %}
+        </a>
+        {% else %}
+        <button class="btn" type="button" data-copy="{{ l.copy }}" data-copied="{{ copied }}">
+          <span class="btn-label">{{ l.label }}</span>
+          {% if l.sub %}<span class="btn-sub">{{ l.sub }}</span>{% endif %}
+        </button>
+        {% endif %}
+        {% endfor %}
+      </nav>
+      <p class="toast" role="status" aria-live="polite"></p>
+      <figure class="qr">
+        <img src="/qr.svg" alt="{{ qr_alt }}" width="200" height="200">
+        <figcaption>{{ scan_to_share }}</figcaption>
+      </figure>
+    </section>
+    <footer class="foot">{{ footer }}</footer>
+  </main>
+  <script src="/assets/copy.js" defer></script>
+</body>
+</html>
